@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLR Streetball — Corporate Football Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Cormorant+Garamond:ital,wght@0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --r:#E8192C;
+  --r2:#FF2D40;
+  --r-dim:rgba(232,25,44,.1);
+  --r-glow:rgba(232,25,44,.22);
+  --bk:#060608;
+  --b1:#0C0C0F;
+  --b2:#111114;
+  --b3:#161619;
+  --b4:#1C1C20;
+  --line:rgba(255,255,255,.07);
+  --line2:rgba(255,255,255,.04);
+  --wh:#F4F4F4;
+  --tx:rgba(255,255,255,.8);
+  --md:rgba(255,255,255,.46);
+  --dm:rgba(255,255,255,.22);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bk);color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
+@media(pointer:coarse){body{cursor:auto}}
+
+/* CURSOR */
+#cd{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--r);pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cr{position:fixed;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(232,25,44,.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+.cbig #cd{opacity:0}
+.cbig #cr{width:50px;height:50px;border-color:var(--r)}
+@media(pointer:coarse){#cd,#cr{display:none}}
+
+/* PROGRESS */
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--r);z-index:8000;width:0;box-shadow:0 0 10px var(--r-glow)}
+
+/* ──────────────────────────
+   NAV
+────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 3rem;
+  transition:background .35s,padding .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+nav.on{background:rgba(6,6,8,.96);backdrop-filter:blur(20px);padding:1rem 3rem;border-color:var(--line)}
+.logo{font-family:'Anton',sans-serif;font-size:1.4rem;letter-spacing:.09em;color:var(--wh);text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.logo-dot{width:6px;height:6px;border-radius:50%;background:var(--r);flex-shrink:0}
+.logo em{color:var(--r);font-style:normal}
+.nl{display:flex;gap:2.5rem;list-style:none}
+.nl a{font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--md);text-decoration:none;transition:color .2s;position:relative}
+.nl a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--r);transition:width .25s}
+.nl a:hover,.nl a.act{color:var(--wh)}
+.nl a:hover::after,.nl a.act::after{width:100%}
+.ncta{font-family:'DM Sans',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:1.5px solid var(--r);color:var(--r);padding:.62rem 1.45rem;text-decoration:none;transition:background .2s,color .2s}
+.ncta:hover{background:var(--r);color:var(--wh)}
+.ham{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:5px}
+.ham span{display:block;width:24px;height:1.5px;background:var(--wh);transition:transform .3s,opacity .3s}
+.ham.op span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.op span:nth-child(2){opacity:0}
+.ham.op span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mmenu{display:none;position:fixed;inset:0;background:var(--bk);z-index:999;flex-direction:column;justify-content:center;padding:3rem 2rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.mmenu.op{opacity:1;pointer-events:all}
+.mmenu a{font-family:'Anton',sans-serif;font-size:clamp(2.5rem,10vw,4.5rem);letter-spacing:.03em;color:rgba(255,255,255,.1);text-decoration:none;border-bottom:1px solid var(--line);padding:.35rem 0;line-height:1.2;transition:color .2s}
+.mmenu a:hover{color:var(--wh)}
+.mmenu .mmc{margin-top:2rem;display:inline-flex;align-items:center;gap:.55rem;background:var(--r);color:var(--wh);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:.95rem 2rem;text-decoration:none;width:fit-content}
+
+/* ──────────────────────────
+   HERO
+────────────────────────── */
+#hero{
+  position:relative;min-height:100svh;
+  display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;background:var(--bk);
+}
+
+/* left half */
+.hero-l{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 3.5rem 5rem;
+  background:var(--bk);
+}
+/* red slash separator */
+.hero-l::after{
+  content:'';position:absolute;top:0;right:-2px;width:3px;height:100%;
+  background:linear-gradient(to bottom,transparent 0%,var(--r) 40%,var(--r) 70%,transparent 100%);
+  z-index:3;
+}
+
+/* right half — pitch */
+.hero-r{
+  position:relative;z-index:1;
+  background:radial-gradient(ellipse 90% 80% at 60% 45%,#110306 0%,var(--bk) 70%);
+  overflow:hidden;
+}
+.hero-r-fade{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(to left,transparent 30%,rgba(6,6,8,.6) 75%,var(--bk) 100%);
+}
+.hero-pitch{position:absolute;inset:0;z-index:1;opacity:.55;display:flex;align-items:center;justify-content:center;padding:2rem}
+.hpsvg{width:100%;height:100%}
+.hpsvg *{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 3s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.55s}
+.d4{animation-delay:.75s}.d5{animation-delay:.95s}.d6{animation-delay:1.1s}
+.d7{animation-delay:1.3s}.d8{animation-delay:1.5s}
+
+/* hero red ambient glow */
+.hero-r::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 60% at 55% 45%,rgba(232,25,44,.08) 0%,transparent 65%)}
+
+/* ghost BLR */
+.ghost-blr{
+  position:absolute;bottom:-3rem;right:-1.5rem;z-index:0;
+  font-family:'Anton',sans-serif;font-size:clamp(8rem,18vw,20rem);
+  color:rgba(232,25,44,.04);line-height:1;letter-spacing:-.02em;
+  pointer-events:none;user-select:none;
+}
+
+/* text */
+.hl-eyebrow{font-size:.62rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--r);display:flex;align-items:center;gap:.65rem;opacity:0;animation:up .6s .3s forwards}
+.hl-eyebrow::before{content:'';width:20px;height:1px;background:var(--r)}
+.hl-h1{font-family:'Anton',sans-serif;line-height:.84;letter-spacing:.01em;margin-top:1.4rem;opacity:0;animation:up .7s .5s forwards}
+.hl-h1 .t1{font-size:clamp(3.5rem,5.5vw,5.8rem);color:rgba(255,255,255,.88);display:block}
+.hl-h1 .t2{font-size:clamp(4.5rem,8vw,9rem);color:var(--r);display:block;margin-top:-.06em;text-shadow:0 0 60px rgba(232,25,44,.22)}
+.hl-h1 .t3{font-size:clamp(3.5rem,5.5vw,5.8rem);color:rgba(255,255,255,.88);display:block;margin-top:-.02em}
+.hl-body{font-size:clamp(.85rem,1.3vw,.98rem);font-weight:300;line-height:1.78;color:var(--md);max-width:400px;margin-top:1.75rem;opacity:0;animation:up .6s .7s forwards}
+.hl-btns{display:flex;gap:.8rem;margin-top:2.25rem;flex-wrap:wrap;opacity:0;animation:up .6s .9s forwards}
+.btn-r{background:var(--r);color:var(--wh);font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:1rem 2.1rem;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem;transition:background .2s,box-shadow .2s}
+.btn-r:hover{background:var(--r2);box-shadow:0 8px 28px var(--r-glow)}
+.btn-r .a{transition:transform .2s}
+.btn-r:hover .a{transform:translateX(5px)}
+.btn-ln{background:transparent;color:var(--wh);border:1px solid var(--line);font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;padding:1rem 2.1rem;text-decoration:none;display:inline-flex;align-items:center;transition:border-color .2s,color .2s}
+.btn-ln:hover{border-color:var(--r);color:var(--r)}
+
+/* hero scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:3.5rem;z-index:3;
+  display:flex;align-items:center;gap:.75rem;
+  opacity:0;animation:up .5s 1.2s forwards;
+}
+.hs-line{width:40px;height:1px;background:var(--r);position:relative;overflow:hidden}
+.hs-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--wh);animation:sweep 2s ease-in-out 1.8s infinite}
+.hs-txt{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dm)}
+
+/* ── TICKER ── */
+.ticker{background:var(--r);overflow:hidden;white-space:nowrap;padding:.5rem 0}
+.ticker-t{display:inline-flex;animation:ticker 28s linear infinite}
+.ti{font-family:'Anton',sans-serif;font-size:.88rem;letter-spacing:.14em;color:rgba(255,255,255,.92);margin:0 2rem}
+.ts{color:rgba(255,255,255,.3)}
+
+/* ──────────────────────────
+   SHARED
+────────────────────────── */
+.s{padding:7rem 3rem}
+.si{max-width:1280px;margin:0 auto}
+.stag{font-size:.58rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--r);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.stag::before{content:'';width:14px;height:1px;background:var(--r)}
+.sh2{font-family:'Anton',sans-serif;font-size:clamp(2.6rem,5vw,4.8rem);letter-spacing:.02em;line-height:.88;color:var(--wh)}
+.sh2 .g{color:rgba(255,255,255,.1)}
+
+/* ──────────────────────────
+   WHY — big numbered list
+────────────────────────── */
+#why{background:var(--b1)}
+.why-top{display:grid;grid-template-columns:1fr 1.8fr;gap:5rem;align-items:end;margin-bottom:5rem}
+.why-pull{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.62;color:rgba(255,255,255,.68);margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.why-pull b{color:var(--r);font-style:normal}
+.why-three{display:flex;flex-direction:column}
+.big-item{display:grid;grid-template-columns:auto 1fr 1.4fr;gap:0;border-top:1px solid var(--line);padding:2rem 0;transition:background .2s;position:relative}
+.big-item:last-child{border-bottom:1px solid var(--line)}
+.big-item::before{content:'';position:absolute;left:0;top:0;width:0;height:2px;background:var(--r);transition:width .4s}
+.big-item:hover::before{width:100%}
+.bi-num{font-family:'Anton',sans-serif;font-size:clamp(4rem,7vw,7rem);color:rgba(232,25,44,.1);line-height:1;padding-right:2.5rem;padding-top:.1em;transition:color .3s;align-self:start}
+.big-item:hover .bi-num{color:rgba(232,25,44,.28)}
+.bi-title{font-family:'Anton',sans-serif;font-size:clamp(1.5rem,2.5vw,2.2rem);letter-spacing:.03em;color:var(--wh);line-height:1;padding-right:3rem;padding-top:.18em}
+.bi-body{font-size:.84rem;line-height:1.7;color:var(--md);padding-top:.25em}
+
+/* small grid below */
+.why-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);margin-top:1px}
+.wm{background:var(--b1);padding:1.6rem 1.5rem;border-top:1px solid var(--line2);transition:background .2s;cursor:default}
+.wm:hover{background:var(--b2)}
+.wm-t{font-size:.86rem;font-weight:600;color:var(--wh);margin-bottom:.3rem}
+.wm-b{font-size:.78rem;color:var(--md);line-height:1.62}
+
+/* ──────────────────────────
+   EXPERIENCES — stacked full-width
+────────────────────────── */
+#exp{background:var(--bk);padding-bottom:0}
+.exp-hdr{margin-bottom:4rem}
+.ec-stack{display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.ec{
+  background:var(--b2);display:grid;
+  grid-template-columns:1fr 1.6fr;
+  overflow:hidden;transition:background .2s;cursor:default;
+  border-bottom:none;position:relative;
+}
+.ec::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .3s}
+.ec:hover{background:var(--b3)}
+.ec:hover::after{background:var(--r)}
+.ec-vis{
+  position:relative;overflow:hidden;
+  min-height:260px;
+  display:flex;align-items:center;justify-content:center;
+}
+.ec-vis-bg{position:absolute;inset:0;transition:transform .6s ease}
+.ec:hover .ec-vis-bg{transform:scale(1.04)}
+.ec-vis-fade{position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,var(--b2) 100%);z-index:1;transition:background .2s}
+.ec:hover .ec-vis-fade{background:linear-gradient(to right,transparent 50%,var(--b3) 100%)}
+.ec-pitch{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding:2rem;opacity:.22}
+.ec-num-bg{position:absolute;right:1.5rem;bottom:.5rem;font-family:'Anton',sans-serif;font-size:7rem;color:rgba(232,25,44,.1);line-height:1;z-index:1;transition:color .3s}
+.ec:hover .ec-num-bg{color:rgba(232,25,44,.25)}
+.ec-tag{position:absolute;top:1.25rem;left:1.25rem;z-index:2;background:var(--r);color:var(--wh);font-size:.58rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:.28rem .72rem}
+.ec-body{padding:2.5rem 2.5rem 2.5rem 2rem;display:flex;flex-direction:column;justify-content:center}
+.ec-no{font-size:.58rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--r);margin-bottom:.5rem}
+.ec-title{font-family:'Anton',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:.02em;line-height:.9;color:var(--wh);margin-bottom:.85rem}
+.ec-desc{font-size:.84rem;line-height:1.72;color:var(--md);margin-bottom:1.35rem;max-width:420px}
+.ec-feats{display:flex;flex-direction:column;gap:.38rem;margin-bottom:1.5rem}
+.ef{display:flex;align-items:flex-start;gap:.6rem;font-size:.78rem;color:var(--md);line-height:1.42}
+.ef::before{content:'';width:3px;height:3px;background:var(--r);border-radius:50%;flex-shrink:0;margin-top:.52em}
+.ec-link{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--r);text-decoration:none;transition:gap .2s}
+.ec-link:hover{gap:.85rem}
+.ec-link svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* ──────────────────────────
+   RED BAND
+────────────────────────── */
+#band{background:var(--r);padding:4rem 3rem}
+.band-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem}
+.band-hl{font-family:'Anton',sans-serif;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:.02em;color:var(--wh);line-height:.92}
+.band-hl span{color:rgba(255,255,255,.35)}
+.band-facts{display:flex;gap:0}
+.bf{padding:0 2rem;border-left:1px solid rgba(255,255,255,.25);text-align:center}
+.bf:first-child{border-left:none;padding-left:0}
+.bf-v{font-family:'Anton',sans-serif;font-size:2rem;color:var(--wh);line-height:1}
+.bf-k{font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:.25rem}
+
+/* ──────────────────────────
+   COVERAGE — editorial 3-col
+────────────────────────── */
+#cov{background:var(--b1)}
+.cov-body{display:grid;grid-template-columns:1.1fr 1.8fr;gap:5rem;margin-top:5rem}
+.cov-quote-wrap{position:sticky;top:8rem;align-self:start}
+.cov-quote{background:var(--b2);border:1px solid var(--line);padding:2.5rem;position:relative;overflow:hidden;margin-bottom:1.5rem}
+.cov-quote::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--r),transparent)}
+.cov-quote::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:8rem;color:rgba(232,25,44,.08);position:absolute;top:-2rem;right:1rem;line-height:1;pointer-events:none}
+.cq-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;line-height:1.55;color:rgba(255,255,255,.78);position:relative;z-index:1;margin-bottom:1rem}
+.cq-src{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--r)}
+.delivs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.deliv{background:var(--b1);padding:1.2rem;transition:background .2s;cursor:default}
+.deliv:hover{background:var(--b2)}
+.dv{font-family:'Anton',sans-serif;font-size:1.5rem;color:var(--r);line-height:1;margin-bottom:.18rem}
+.dk{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--md)}
+.cov-items{display:flex;flex-direction:column;gap:0}
+.ci{display:grid;grid-template-columns:40px 1fr;gap:1.2rem;padding:1.6rem 0;border-bottom:1px solid var(--line);align-items:start;transition:background .2s}
+.ci:first-child{border-top:1px solid var(--line)}
+.ci:hover{padding-left:.75rem;margin-left:-.75rem}
+.ci-icon{width:36px;height:36px;background:var(--r-dim);border:1px solid rgba(232,25,44,.2);display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0}
+.ci-t{font-size:.86rem;font-weight:600;color:var(--wh);margin-bottom:.25rem}
+.ci-b{font-size:.77rem;color:var(--md);line-height:1.6}
+.soc{display:flex;gap:.65rem;margin-top:1.75rem;flex-wrap:wrap}
+.sb{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);padding:.55rem 1rem;font-size:.71rem;color:var(--md);text-decoration:none;transition:border-color .2s,color .2s}
+.sb:hover{border-color:var(--r);color:var(--r)}
+
+/* ──────────────────────────
+   PROCESS — numbered horizontal on wide, stacked on mobile
+────────────────────────── */
+#proc{background:var(--bk)}
+.proc-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);margin-top:4.5rem}
+.ps{background:var(--bk);padding:2rem 1.75rem;border-top:2px solid transparent;transition:border-color .3s,background .2s;cursor:default;position:relative}
+.ps::before{content:attr(data-n);font-family:'Anton',sans-serif;font-size:4.5rem;color:rgba(255,255,255,.04);line-height:1;position:absolute;bottom:1rem;right:1rem;transition:color .3s}
+.ps:hover{background:var(--b2);border-color:var(--r)}
+.ps:hover::before{color:rgba(232,25,44,.12)}
+.ps-n{font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--r);margin-bottom:.65rem}
+.ps-t{font-family:'Anton',sans-serif;font-size:1.25rem;letter-spacing:.04em;color:var(--wh);line-height:1;margin-bottom:.5rem}
+.ps-b{font-size:.78rem;line-height:1.65;color:var(--md)}
+.ps-time{margin-top:1.25rem;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dm)}
+
+/* ──────────────────────────
+   CONTACT
+────────────────────────── */
+#contact{background:var(--b2);position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 15% 50%,rgba(232,25,44,.06) 0%,transparent 60%);pointer-events:none}
+.ct{max-width:1280px;margin:0 auto;padding:7rem 3rem;display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;position:relative}
+.ct-tag{font-size:.58rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--r);display:flex;align-items:center;gap:.6rem}
+.ct-tag::before{content:'';width:14px;height:1px;background:var(--r)}
+.ct-h{font-family:'Anton',sans-serif;font-size:clamp(2.8rem,5vw,5rem);letter-spacing:.02em;line-height:.88;color:var(--wh);margin:1rem 0 1.75rem}
+.ct-h span{color:var(--r)}
+.ct-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;line-height:1.65;color:var(--md);padding-bottom:2rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.ct-info{display:flex;flex-direction:column;gap:1rem}
+.ctd{display:flex;gap:1rem;align-items:flex-start}
+.ctd-icon{width:38px;height:38px;background:var(--r-dim);border:1px solid rgba(232,25,44,.2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.ctd-l{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--r);margin-bottom:.18rem}
+.ctd-v{font-size:.86rem;color:rgba(255,255,255,.55)}
+.ctd-v a{color:inherit;text-decoration:none;transition:color .2s}
+.ctd-v a:hover{color:var(--r)}
+/* form */
+.form{display:flex;flex-direction:column;gap:.8rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.fg{display:flex;flex-direction:column;gap:.26rem}
+.fg label{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dm)}
+.fg input,.fg select,.fg textarea{
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  color:var(--wh);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;
+  padding:.88rem 1rem;outline:none;width:100%;
+  transition:border-color .2s,background .2s;
+  -webkit-appearance:none;border-radius:0;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--r);background:rgba(232,25,44,.05)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.13)}
+.fg select option{background:var(--b3);color:var(--wh)}
+.fg textarea{resize:vertical;min-height:90px;line-height:1.65}
+.fsub{
+  background:var(--r);color:var(--wh);border:none;
+  font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:1.05rem;display:flex;align-items:center;justify-content:center;gap:.55rem;
+  cursor:pointer;width:100%;transition:background .2s,box-shadow .2s;
+}
+.fsub:hover{background:var(--r2);box-shadow:0 8px 28px var(--r-glow)}
+.fsub svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .2s}
+.fsub:hover svg{transform:translateX(4px)}
+.fnote{font-size:.62rem;color:var(--dm);text-align:center}
+.fok{display:none;text-align:center;padding:3rem 2rem;border:1px solid rgba(232,25,44,.2);background:rgba(232,25,44,.05)}
+.fok.show{display:block}
+.fok h3{font-family:'Anton',sans-serif;font-size:2.1rem;color:var(--r);letter-spacing:.04em;margin-bottom:.45rem}
+.fok p{font-size:.84rem;color:var(--md);margin-bottom:1.5rem}
+.wa-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--r);color:var(--wh);font-family:'DM Sans',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.85rem 1.75rem;text-decoration:none;transition:background .2s}
+.wa-btn:hover{background:var(--r2)}
+
+/* ── FOOTER ── */
+footer{background:var(--bk);border-top:1px solid var(--line)}
+.fi{max-width:1280px;margin:0 auto;padding:2.5rem 3rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
+.fl{font-family:'Anton',sans-serif;font-size:1.25rem;letter-spacing:.09em;color:var(--wh);text-decoration:none;display:flex;align-items:center;gap:.45rem}
+.fl em{color:var(--r);font-style:normal}
+.fl-dot{width:5px;height:5px;border-radius:50%;background:var(--r);flex-shrink:0}
+.fsub2{font-size:.6rem;color:var(--dm);margin-top:.22rem}
+.flinks{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+.flinks a{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dm);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--r)}
+.fr{text-align:right}
+.fig{display:inline-flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--r);text-decoration:none;transition:opacity .2s}
+.fig:hover{opacity:.7}
+.fc{font-size:.58rem;color:rgba(255,255,255,.14);margin-top:.28rem}
+
+/* ──────────────────────────
+   ANIMATIONS
+────────────────────────── */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sweep{from{left:-100%}to{left:100%}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+/* ──────────────────────────
+   RESPONSIVE
+────────────────────────── */
+@media(max-width:1200px){
+  .big-item{grid-template-columns:auto 1fr}
+  .bi-body{display:none}
+  .why-top{gap:3rem}
+  .proc-steps{grid-template-columns:1fr 1fr;background:var(--line)}
+}
+@media(max-width:1024px){
+  .nl,.ncta{display:none}
+  .ham{display:flex}
+  .mmenu{display:flex}
+  nav{padding:1.2rem 1.5rem}
+  nav.on{padding:.95rem 1.5rem}
+  /* hero: stack vertically on tablet */
+  #hero{grid-template-columns:1fr;min-height:100svh}
+  .hero-r{position:absolute;inset:0;opacity:.35}
+  .hero-r-fade{background:linear-gradient(to bottom,rgba(6,6,8,.9) 0%,rgba(6,6,8,.55) 50%,rgba(6,6,8,.88) 100%)}
+  .hero-l{min-height:100svh;padding:0 1.5rem 4.5rem;justify-content:flex-end}
+  .hero-l::after{display:none}
+  .hero-scroll{left:1.5rem}
+  .s{padding:5rem 1.5rem}
+  .why-top{grid-template-columns:1fr;gap:2.5rem}
+  .why-mini{grid-template-columns:1fr 1fr}
+  .big-item{grid-template-columns:auto 1fr}
+  .bi-body{display:block}
+  .cov-body{grid-template-columns:1fr;gap:3rem}
+  .cov-quote-wrap{position:static}
+  .ct{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem}
+  .band-inner{grid-template-columns:1fr;gap:2rem}
+  .band-facts{flex-wrap:wrap}
+  .fi{grid-template-columns:1fr;gap:1.25rem;padding:2rem 1.5rem}
+  .fr{text-align:left}
+  .flinks{justify-content:flex-start}
+  .proc-steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .ec{grid-template-columns:1fr}
+  .ec-vis{min-height:200px}
+  .ec-vis-fade{background:linear-gradient(to bottom,transparent 60%,var(--b2) 100%)}
+  .ec:hover .ec-vis-fade{background:linear-gradient(to bottom,transparent 60%,var(--b3) 100%)}
+  .proc-steps{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav{padding:1rem 1.25rem}
+  nav.on{padding:.8rem 1.25rem}
+  .hero-l{padding:0 1.25rem 3.5rem}
+  .hl-h1 .t1{font-size:clamp(3rem,12vw,4.5rem)}
+  .hl-h1 .t2{font-size:clamp(4.2rem,16vw,6.5rem)}
+  .hl-h1 .t3{font-size:clamp(3rem,12vw,4.5rem)}
+  .hero-scroll{display:none}
+  .hl-btns{flex-direction:column}
+  .btn-r,.btn-ln{justify-content:center;text-align:center;width:100%}
+  .s{padding:4rem 1.25rem}
+  .big-item{grid-template-columns:auto 1fr;gap:0}
+  .bi-num{font-size:clamp(3rem,10vw,5rem);padding-right:1.25rem}
+  .bi-title{font-size:clamp(1.3rem,5vw,1.8rem)}
+  .bi-body{font-size:.78rem}
+  .why-mini{grid-template-columns:1fr}
+  .band-inner{gap:1.5rem}
+  .band-facts{gap:0}
+  .bf{padding:0 1.25rem}
+  .frow{grid-template-columns:1fr}
+  .ct{padding:4rem 1.25rem}
+  .delivs{grid-template-columns:1fr 1fr}
+  .fi{padding:1.75rem 1.25rem}
+  .flinks{gap:1.25rem}
+  #band{padding:3rem 1.25rem}
+  .ec-body{padding:1.75rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cd"></div>
+<div id="cr"></div>
+<div id="bar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo"><div class="logo-dot"></div>BLR<em>Street</em>ball.</a>
+  <ul class="nl">
+    <li><a href="#why" data-s="why">Why Football</a></li>
+    <li><a href="#exp" data-s="exp">Experiences</a></li>
+    <li><a href="#cov" data-s="cov">Coverage</a></li>
+    <li><a href="#contact" data-s="contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="ncta">Get a Proposal</a>
+  <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<nav class="mmenu" id="mmenu">
+  <a href="#why" onclick="cm()">Why Football</a>
+  <a href="#exp" onclick="cm()">Experiences</a>
+  <a href="#cov" onclick="cm()">Coverage</a>
+  <a href="#proc" onclick="cm()">Process</a>
+  <a href="#contact" onclick="cm()">Contact</a>
+  <a href="#contact" class="mmc" onclick="cm()">Get a Proposal →</a>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="hero-l">
+    <div class="ghost-blr">BLR</div>
+    <p class="hl-eyebrow">Bangalore · Est. 2026 · Corporate Football</p>
+    <h1 class="hl-h1">
+      <span class="t1">Corporate</span>
+      <span class="t2">Football</span>
+      <span class="t3">Experiences.</span>
+    </h1>
+    <p class="hl-body">We design and deliver corporate football events that unite teams, build culture, and create moments people remember long after the final whistle.</p>
+    <div class="hl-btns">
+      <a href="#contact" class="btn-r">Get a Proposal <span class="a">→</span></a>
+      <a href="#exp" class="btn-ln">View Experiences</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="hs-line"></div>
+      <span class="hs-txt">Scroll to explore</span>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-pitch">
+      <svg class="hpsvg" viewBox="0 0 500 750" fill="none">
+        <rect class="d1" x="25" y="25" width="450" height="700" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <line class="d2" x1="25" y1="375" x2="475" y2="375" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+        <circle class="d3" cx="250" cy="375" r="85" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+        <circle class="d3" cx="250" cy="375" r="5" fill="rgba(255,255,255,.5)"/>
+        <rect class="d4" x="130" y="25" width="240" height="130" stroke="rgba(255,255,255,.24)" stroke-width="1.5"/>
+        <rect class="d5" x="185" y="25" width="130" height="55" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+        <rect class="d4" x="130" y="595" width="240" height="130" stroke="rgba(255,255,255,.24)" stroke-width="1.5"/>
+        <rect class="d5" x="185" y="670" width="130" height="55" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+        <rect class="d6" x="203" y="3" width="94" height="25" stroke="rgba(232,25,44,.6)" stroke-width="1.5"/>
+        <rect class="d6" x="203" y="722" width="94" height="25" stroke="rgba(232,25,44,.6)" stroke-width="1.5"/>
+        <circle class="d7" cx="250" cy="195" r="4" fill="rgba(255,255,255,.4)"/>
+        <circle class="d7" cx="250" cy="555" r="4" fill="rgba(255,255,255,.4)"/>
+        <path class="d8" d="M 25 45 Q 45 25 65 25" stroke="rgba(232,25,44,.4)" stroke-width="1.5"/>
+        <path class="d8" d="M 455 25 Q 475 25 475 45" stroke="rgba(232,25,44,.4)" stroke-width="1.5"/>
+        <path class="d8" d="M 25 705 Q 25 725 45 725" stroke="rgba(232,25,44,.4)" stroke-width="1.5"/>
+        <path class="d8" d="M 475 705 Q 475 725 455 725" stroke="rgba(232,25,44,.4)" stroke-width="1.5"/>
+        <rect x="25" y="25" width="450" height="100" fill="rgba(255,255,255,.012)"/>
+        <rect x="25" y="250" width="450" height="100" fill="rgba(255,255,255,.012)"/>
+        <rect x="25" y="500" width="450" height="100" fill="rgba(255,255,255,.012)"/>
+        <rect x="25" y="625" width="450" height="100" fill="rgba(255,255,255,.012)"/>
+      </svg>
+    </div>
+    <div class="hero-r-fade"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <span class="ti">Inter-Dept Tournament</span><span class="ts"> ✦ </span>
+    <span class="ti">Family Football Day</span><span class="ts"> ✦ </span>
+    <span class="ti">Build Your Own Experience</span><span class="ts"> ✦ </span>
+    <span class="ti">Mixed-Gender &amp; Inclusive</span><span class="ts"> ✦ </span>
+    <span class="ti">Professional Coverage</span><span class="ts"> ✦ </span>
+    <span class="ti">Bangalore · Est. 2026</span><span class="ts"> ✦ </span>
+    <span class="ti">@blrstreetball</span><span class="ts"> ✦ </span>
+    <span class="ti">Inter-Dept Tournament</span><span class="ts"> ✦ </span>
+    <span class="ti">Family Football Day</span><span class="ts"> ✦ </span>
+    <span class="ti">Build Your Own Experience</span><span class="ts"> ✦ </span>
+    <span class="ti">Mixed-Gender &amp; Inclusive</span><span class="ts"> ✦ </span>
+    <span class="ti">Professional Coverage</span><span class="ts"> ✦ </span>
+    <span class="ti">Bangalore · Est. 2026</span><span class="ts"> ✦ </span>
+    <span class="ti">@blrstreetball</span><span class="ts"> ✦ </span>
+  </div>
+</div>
+
+<!-- ════ WHY ════ -->
+<div id="why" class="s">
+  <div class="si">
+    <div class="why-top rv">
+      <div>
+        <p class="stag">Why It Works</p>
+        <h2 class="sh2">Why Football<br><span class="g">Works.</span></h2>
+      </div>
+      <p class="why-pull">Football is <b>fast, inclusive, and real.</b> It creates genuine human moments that no workshop, offsite dinner, or Zoom call ever could — and it does it in 3 hours flat.</p>
+    </div>
+    <div class="rv" style="transition-delay:.1s">
+      <div class="big-item">
+        <div class="bi-num">01</div>
+        <div class="bi-title">Accessible<br>to Everyone</div>
+        <div class="bi-body">No experience needed. Short-format 4v4 means every employee plays, contributes, and has a story to tell on Monday morning.</div>
+      </div>
+      <div class="big-item">
+        <div class="bi-num">02</div>
+        <div class="bi-title">Real Team<br>Dynamics</div>
+        <div class="bi-body">Real-time decision-making under pressure. Reveals natural leaders. Breaks hierarchy in minutes. No facilitator required.</div>
+      </div>
+      <div class="big-item">
+        <div class="bi-num">03</div>
+        <div class="bi-title">More Than<br>Just Sport</div>
+        <div class="bi-body">Supports employee wellness, generates authentic social content, and signals clearly: this company invests in its people.</div>
+      </div>
+    </div>
+    <div class="why-mini rv" style="transition-delay:.18s">
+      <div class="wm"><div class="wm-t">Fast &amp; Flexible</div><div class="wm-b">2–4 hours. Any day. Any venue in Bangalore. Fits any calendar without disrupting work.</div></div>
+      <div class="wm"><div class="wm-t">Social-Ready Content</div><div class="wm-b">Every event generates authentic, shareable moments that shine on LinkedIn and Instagram.</div></div>
+      <div class="wm"><div class="wm-t">Cross-Level Bonds</div><div class="wm-b">Interns and directors on the same pitch. The pitch is flat — that changes how people trust each other.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ EXPERIENCES ════ -->
+<div id="exp" class="s">
+  <div class="si">
+    <div class="exp-hdr rv">
+      <p class="stag">Our Experiences</p>
+      <h2 class="sh2">Three Formats.<br><span class="g">One Standard.</span></h2>
+    </div>
+    <div class="ec-stack rv" style="transition-delay:.1s">
+
+      <div class="ec">
+        <div class="ec-vis" style="background:linear-gradient(135deg,#080E08 0%,#0E1C0E 100%)">
+          <div class="ec-pitch">
+            <svg viewBox="0 0 380 260" fill="none" width="100%" height="100%">
+              <rect x="8" y="8" width="364" height="244" stroke="white" stroke-width="1.2"/>
+              <line x1="190" y1="8" x2="190" y2="252" stroke="white" stroke-width="1"/>
+              <circle cx="190" cy="130" r="48" stroke="white" stroke-width="1"/>
+              <rect x="8" y="88" width="72" height="84" stroke="rgba(232,25,44,.8)" stroke-width="1.2"/>
+              <rect x="300" y="88" width="72" height="84" stroke="rgba(232,25,44,.8)" stroke-width="1.2"/>
+              <circle cx="190" cy="130" r="4" fill="rgba(255,255,255,.4)"/>
+            </svg>
+          </div>
+          <div class="ec-vis-fade"></div>
+          <div class="ec-num-bg">01</div>
+          <div class="ec-tag">Most Popular</div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-no">Experience 01</div>
+          <h3 class="ec-title">Inter-Department<br>Tournament</h3>
+          <p class="ec-desc">Departments compete in short-format football matches focused on fun, teamwork, and genuine engagement. The most popular way to bring your whole company together.</p>
+          <div class="ec-feats">
+            <div class="ef">4v4 / 5v5 format — short, high-energy matches</div>
+            <div class="ef">Mixed-gender with min. one female player on field</div>
+            <div class="ef">Music + hosted atmosphere throughout</div>
+            <div class="ef">Flexible duration: 2–4 hours</div>
+          </div>
+          <a href="#contact" class="ec-link">Book This Experience <svg viewBox="0 0 12 12"><line x1="1" y1="6" x2="11" y2="6"/><polyline points="7,2 11,6 7,10"/></svg></a>
+        </div>
+      </div>
+
+      <div class="ec">
+        <div class="ec-vis" style="background:linear-gradient(135deg,#080A14 0%,#101828 100%)">
+          <div class="ec-pitch">
+            <svg viewBox="0 0 380 260" fill="none" width="100%" height="100%">
+              <circle cx="190" cy="130" r="110" stroke="white" stroke-width="1.2"/>
+              <circle cx="190" cy="130" r="58" stroke="rgba(232,25,44,.8)" stroke-width="1.2"/>
+              <line x1="80" y1="130" x2="300" y2="130" stroke="white" stroke-width="1"/>
+              <line x1="190" y1="20" x2="190" y2="240" stroke="white" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="ec-vis-fade"></div>
+          <div class="ec-num-bg">02</div>
+          <div class="ec-tag">Family Event</div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-no">Experience 02</div>
+          <h3 class="ec-title">Family Football<br>Day</h3>
+          <p class="ec-desc">Employees and their families come together through football and fun activities. Warm, relaxed, and genuinely memorable — for everyone from toddlers to grandparents.</p>
+          <div class="ec-feats">
+            <div class="ef">Parent-child football games for all ages</div>
+            <div class="ef">Kids-specific activities and skill drills</div>
+            <div class="ef">Penalty shootout challenges for everyone</div>
+            <div class="ef">Relaxed, family-friendly environment</div>
+          </div>
+          <a href="#contact" class="ec-link">Book This Experience <svg viewBox="0 0 12 12"><line x1="1" y1="6" x2="11" y2="6"/><polyline points="7,2 11,6 7,10"/></svg></a>
+        </div>
+      </div>
+
+      <div class="ec">
+        <div class="ec-vis" style="background:linear-gradient(135deg,#120804 0%,#201004 100%)">
+          <div class="ec-pitch">
+            <svg viewBox="0 0 380 260" fill="none" width="100%" height="100%">
+              <rect x="8" y="8" width="364" height="244" stroke="rgba(232,25,44,.75)" stroke-width="1.2"/>
+              <line x1="8" y1="130" x2="372" y2="130" stroke="white" stroke-width="1"/>
+              <circle cx="110" cy="130" r="40" stroke="white" stroke-width="1"/>
+              <circle cx="270" cy="130" r="40" stroke="white" stroke-width="1"/>
+              <rect x="160" y="95" width="60" height="70" stroke="rgba(232,25,44,.7)" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="ec-vis-fade"></div>
+          <div class="ec-num-bg">03</div>
+          <div class="ec-tag">Fully Custom</div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-no">Experience 03</div>
+          <h3 class="ec-title">Build Your Own<br>Experience</h3>
+          <p class="ec-desc">A completely tailored football event built around your company's goals, culture, and budget. You choose the focus — we design and deliver the perfect event around it.</p>
+          <div class="ec-feats">
+            <div class="ef">Fully customisable format, duration, and format</div>
+            <div class="ef">Choose focus: wellness, bonding, or competition</div>
+            <div class="ef">Team sizes from 3v3 to 7v7</div>
+            <div class="ef">Add catering, music, or wellness workshops</div>
+          </div>
+          <a href="#contact" class="ec-link">Build Your Experience <svg viewBox="0 0 12 12"><line x1="1" y1="6" x2="11" y2="6"/><polyline points="7,2 11,6 7,10"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════ RED BAND ════ -->
+<div id="band">
+  <div class="band-inner">
+    <h2 class="band-hl rv">Bangalore Based.<br><span>End-to-End.</span><br>100% Custom.</h2>
+    <div class="band-facts rv" style="transition-delay:.1s">
+      <div class="bf"><div class="bf-v">BLR</div><div class="bf-k">Based in Bangalore</div></div>
+      <div class="bf"><div class="bf-v">3</div><div class="bf-k">Event Formats</div></div>
+      <div class="bf"><div class="bf-v">100%</div><div class="bf-k">Custom Built</div></div>
+      <div class="bf"><div class="bf-v">2–4hr</div><div class="bf-k">Flexible Duration</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ COVERAGE ════ -->
+<div id="cov" class="s">
+  <div class="si">
+    <div class="rv">
+      <p class="stag">Coverage &amp; Branding</p>
+      <h2 class="sh2">Every Moment,<br><span class="g">Documented.</span></h2>
+    </div>
+    <div class="cov-body">
+      <div class="cov-quote-wrap rv" style="transition-delay:.08s">
+        <div class="cov-quote">
+          <p class="cq-text">Creating experiences people remember beyond the workplace.</p>
+          <div class="cq-src">— BLR Streetball · Est. 2026</div>
+        </div>
+        <div class="delivs">
+          <div class="deliv"><div class="dv">48hr</div><div class="dk">Content Delivery</div></div>
+          <div class="deliv"><div class="dv">RAW+</div><div class="dk">Edited Files</div></div>
+          <div class="deliv"><div class="dv">∞</div><div class="dk">Usage Rights</div></div>
+          <div class="deliv"><div class="dv">1 Day</div><div class="dk">Turnaround</div></div>
+        </div>
+        <div class="soc">
+          <a href="https://instagram.com/blrstreetball" target="_blank" class="sb">📷 @blrstreetball</a>
+          <a href="https://instagram.com/blrstreetball" target="_blank" class="sb">▶ Watch Reels</a>
+        </div>
+      </div>
+      <div class="cov-items rv" style="transition-delay:.16s">
+        <div class="ci"><div class="ci-icon">📸</div><div><div class="ci-t">Professional Photography &amp; Video</div><div class="ci-b">Full event coverage by photographers and videographers trained for sports events.</div></div></div>
+        <div class="ci"><div class="ci-icon">📱</div><div><div class="ci-t">Social-Media-Ready Content</div><div class="ci-b">Reels, stories, and highlight clips delivered within 48 hours of your event.</div></div></div>
+        <div class="ci"><div class="ci-icon">🏷️</div><div><div class="ci-t">Branded Visuals &amp; Pitch-Side Branding</div><div class="ci-b">Your logo on banners, jerseys, and all event assets from start to finish.</div></div></div>
+        <div class="ci"><div class="ci-icon">🏆</div><div><div class="ci-t">Team Recognition Moments</div><div class="ci-b">Award ceremonies and spotlight reels employees will share and remember.</div></div></div>
+        <div class="ci"><div class="ci-icon">🎯</div><div><div class="ci-t">Company Values Integration</div><div class="ci-b">We weave your culture and values into commentary, narrative, and all content.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ PROCESS ════ -->
+<div id="proc" class="s">
+  <div class="si">
+    <div class="rv">
+      <p class="stag">How It Works</p>
+      <h2 class="sh2">From Idea<br><span class="g">to Kickoff.</span></h2>
+    </div>
+    <div class="proc-steps rv" style="transition-delay:.1s">
+      <div class="ps" data-n="01">
+        <div class="ps-n">Step 01</div>
+        <div class="ps-t">Reach Out</div>
+        <div class="ps-b">Fill in the form or DM us on Instagram. Tell us your team size and what you're looking for.</div>
+        <div class="ps-time">Day 1</div>
+      </div>
+      <div class="ps" data-n="02">
+        <div class="ps-n">Step 02</div>
+        <div class="ps-t">Discovery Call</div>
+        <div class="ps-b">A 20-minute call to understand your culture, goals, and any special requirements.</div>
+        <div class="ps-time">Day 2–3</div>
+      </div>
+      <div class="ps" data-n="03">
+        <div class="ps-n">Step 03</div>
+        <div class="ps-t">Custom Proposal</div>
+        <div class="ps-b">A tailored proposal — format, venue options, coverage details, and full pricing.</div>
+        <div class="ps-time">Day 4–5</div>
+      </div>
+      <div class="ps" data-n="04">
+        <div class="ps-n">Step 04</div>
+        <div class="ps-t">Confirm &amp; Prepare</div>
+        <div class="ps-b">Lock in the date. We handle venue, equipment, referees, branding, and photography.</div>
+        <div class="ps-time">Week 1–2</div>
+      </div>
+      <div class="ps" data-n="05">
+        <div class="ps-n">Step 05</div>
+        <div class="ps-t">Kickoff Day</div>
+        <div class="ps-b">We arrive early, set everything up, and run a seamless event your team won't forget.</div>
+        <div class="ps-time">Event Day</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ CONTACT ════ -->
+<div id="contact">
+  <div class="ct">
+    <div class="rv">
+      <p class="ct-tag">Get in Touch</p>
+      <h2 class="ct-h">Let's Build<br>Your <span>Experience.</span></h2>
+      <p class="ct-intro">Every company culture is different. We customise every event around your team's goals, values, and budget — no two events are the same.</p>
+      <div class="ct-info">
+        <div class="ctd"><div class="ctd-icon">✉️</div><div><div class="ctd-l">Email</div><div class="ctd-v"><a href="mailto:blrstreetball@gmail.com">blrstreetball@gmail.com</a></div></div></div>
+        <div class="ctd"><div class="ctd-icon">📞</div><div><div class="ctd-l">Phone / WhatsApp</div><div class="ctd-v"><a href="https://wa.me/919113283564" target="_blank">+91 91132 83564</a></div></div></div>
+        <div class="ctd"><div class="ctd-icon">📷</div><div><div class="ctd-l">Instagram</div><div class="ctd-v"><a href="https://instagram.com/blrstreetball" target="_blank">@blrstreetball</a></div></div></div>
+      </div>
+    </div>
+    <div class="rv" style="transition-delay:.12s">
+      <div id="fwrap">
+        <div class="form">
+          <div class="frow">
+            <div class="fg"><label for="fn">Your Name</label><input id="fn" type="text" placeholder="Rahul Kumar"></div>
+            <div class="fg"><label for="fco">Company</label><input id="fco" type="text" placeholder="Acme Corp"></div>
+          </div>
+          <div class="fg"><label for="fe">Work Email</label><input id="fe" type="email" placeholder="rahul@company.com"></div>
+          <div class="frow">
+            <div class="fg"><label for="fsz">Team Size</label><select id="fsz"><option value="">Select...</option><option>Under 20 people</option><option>20–50 people</option><option>50–100 people</option><option>100+ people</option></select></div>
+            <div class="fg"><label for="ftp">Experience Type</label><select id="ftp"><option value="">Select...</option><option>Inter-Dept Tournament</option><option>Family Football Day</option><option>Build Your Own</option><option>Not Sure Yet</option></select></div>
+          </div>
+          <div class="fg"><label for="fm">Tell Us More</label><textarea id="fm" placeholder="Dates in mind, goals, any questions..."></textarea></div>
+          <button class="fsub" id="sbtn">
+            <span>Send Enquiry</span>
+            <svg viewBox="0 0 14 14"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8,3 12,7 8,11"/></svg>
+          </button>
+          <p class="fnote">We respond within 24 hours · Or message us directly on WhatsApp</p>
+        </div>
+      </div>
+      <div class="fok" id="fok">
+        <h3>Message Sent!</h3>
+        <p>We'll get back within 24 hours. For a faster response, message us on WhatsApp.</p>
+        <a class="wa-btn" href="https://wa.me/919113283564?text=Hi%20BLR%20Streetball!%20I%20submitted%20an%20enquiry%20on%20your%20website." target="_blank">💬 Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div>
+      <a href="#" class="fl"><div class="fl-dot"></div>BLR<em>Streetball</em>.</a>
+      <div class="fsub2">Bangalore's corporate football experience · Est. 2026</div>
+    </div>
+    <nav class="flinks">
+      <a href="#why">Why Football</a>
+      <a href="#exp">Experiences</a>
+      <a href="#cov">Coverage</a>
+      <a href="#proc">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="fr">
+      <a href="https://instagram.com/blrstreetball" target="_blank" class="fig">📷 @blrstreetball</a>
+      <div class="fc">© 2026 BLR Streetball. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cbig'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cbig'));
+});
+(function loop(){
+  cd.style.left=mx+'px';cd.style.top=my+'px';
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  cr.style.left=rx+'px';cr.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+
+/* PROGRESS */
+const bar=document.getElementById('bar');
+window.addEventListener('scroll',()=>{
+  bar.style.width=(window.scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+},{passive:true});
+
+/* NAV */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('on',window.scrollY>50),{passive:true});
+const ids=['why','exp','cov','proc','contact'];
+window.addEventListener('scroll',()=>{
+  let c='';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-160)c=id});
+  document.querySelectorAll('.nl a').forEach(a=>a.classList.toggle('act',a.dataset.s===c));
+},{passive:true});
+
+/* MOBILE MENU */
+const ham=document.getElementById('ham'),mmenu=document.getElementById('mmenu');
+ham.addEventListener('click',()=>{
+  const o=ham.classList.toggle('op');
+  mmenu.classList.toggle('op',o);
+  document.body.style.overflow=o?'hidden':'';
+});
+function cm(){ham.classList.remove('op');mmenu.classList.remove('op');document.body.style.overflow='';}
+
+/* SCROLL REVEAL */
+const ro=new IntersectionObserver(entries=>entries.forEach((e,i)=>{
+  if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*45);ro.unobserve(e.target);}
+}),{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+/* FORM → WhatsApp */
+document.getElementById('sbtn').addEventListener('click',()=>{
+  const n=document.getElementById('fn').value.trim();
+  const e=document.getElementById('fe').value.trim();
+  const co=document.getElementById('fco').value.trim();
+  const sz=document.getElementById('fsz').value;
+  const tp=document.getElementById('ftp').value;
+  const m=document.getElementById('fm').value.trim();
+  if(!n){alert('Please enter your name.');return;}
+  if(!e||!e.includes('@')){alert('Please enter a valid email.');return;}
+  const msg=['Hi BLR Streetball! I\'d like to enquire about a corporate football event.',
+    'Name: '+n,co?'Company: '+co:'','Email: '+e,
+    sz?'Team size: '+sz:'',tp?'Experience type: '+tp:'',m?'Details: '+m:''
+  ].filter(Boolean).join('\n');
+  window.open('https://wa.me/919113283564?text='+encodeURIComponent(msg),'_blank');
+  document.getElementById('fwrap').style.display='none';
+  document.getElementById('fok').classList.add('show');
+});
+</script>
+</body>
+</html>
